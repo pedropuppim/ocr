@@ -13,30 +13,17 @@ FORMATOS_SUPORTADOS = [
 ]
 
 st.set_page_config(
-    page_title="Conversor de Arquivos para Markdown",
+    page_title="Athenas OCR",
     page_icon="📄",
     layout="wide",
 )
 
-st.title("📄 Conversor de Arquivos para Markdown")
-st.caption(
-    "Formatos suportados: " + ", ".join(f".{f}" for f in FORMATOS_SUPORTADOS)
-)
-
-st.markdown("---")
-st.markdown(
-    """
-    **Como usar:**
-    1. Selecione um arquivo clicando no botão abaixo ou arrastando para a área de upload
-    2. Aguarde a conversão
-    3. Veja o resultado renderizado e baixe o arquivo `.md`
-    """
-)
+st.title("Athenas OCR")
 
 arquivo = st.file_uploader(
-    "Selecione um arquivo para converter",
+    "Arraste e solte o arquivo aqui ou clique para selecionar",
     type=FORMATOS_SUPORTADOS,
-    help="Faça upload de qualquer arquivo suportado pelo MarkItDown",
+    label_visibility="visible",
 )
 
 if arquivo is not None:
