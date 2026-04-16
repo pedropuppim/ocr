@@ -28,3 +28,48 @@ arquivo = st.file_uploader(
     type=FORMATOS_SUPORTADOS,
     help="Faça upload de qualquer arquivo suportado pelo MarkItDown",
 )
+
+if arquivo is not None:
+    extensao = Path(arquivo.name).suffix  # ex: ".pdf", ".docx"
+
+    with st.spinner("Convertendo arquivo para Markdown..."):
+        tmp_path = None
+        try:
+            # MarkItDown precisa de um arquivo em disco com a extensão correta
+            with tempfile.NamedTemporaryFile(
+                delete=False, suffix=extensao
+            ) as tmp:
+                tmp.write(arquivo.read())
+                tmp_path = tmp.name
+
+            md = MarkItDown()
+            resultado = md.convert(tmp_path)
+            markdown_text = resultado.text_content
+
+        except Exception as e:
+            st.error(f"Erro ao converter o arquivo: {e}")
+            markdown_text = None
+
+        finally:
+            if tmp_path and os.path.exists(tmp_path):
+                os.remove(tmp_path)
+
+    if markdown_text:
+        st.success("Arquivo convertido com sucesso!")
+
+        # Exibição renderizada
+        st.subheader("Resultado")
+        st.markdown(markdown_text)
+
+        # Markdown raw em expander
+        with st.expander("Ver Markdown raw"):
+            st.code(markdown_text, language="markdown")
+
+        # Botão de download
+        nome_saida = Path(arquivo.name).stem + ".md"
+        st.download_button(
+            label="⬇️ Baixar arquivo .md",
+            data=markdown_text.encode("utf-8"),
+            file_name=nome_saida,
+            mime="text/markdown",
+        )
