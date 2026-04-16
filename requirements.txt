@@ -1,4 +1,2 @@
 streamlit
 markitdown[all]
-pytesseract
-Pillow
