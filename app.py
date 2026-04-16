@@ -44,6 +44,7 @@ if arquivo is not None:
 
     with st.spinner("Convertendo arquivo para Markdown..."):
         tmp_path = None
+        markdown_text = None
         try:
             # MarkItDown precisa de um arquivo em disco com a extensão correta
             with tempfile.NamedTemporaryFile(
