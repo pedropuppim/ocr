@@ -1,3 +1,6 @@
+app = "app-hidden-sun-3971"
+primary_region = "gru"
+
 [build]
 
 [http_service]
