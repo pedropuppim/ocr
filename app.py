@@ -1,8 +1,6 @@
 import streamlit as st
-import tempfile
-import os
 from pathlib import Path
-from markitdown import MarkItDown
+from converter import converter_para_markdown
 
 FORMATOS_SUPORTADOS = [
     "pdf", "docx", "doc", "xlsx", "xls", "pptx", "ppt",
@@ -26,29 +24,12 @@ arquivo = st.file_uploader(
 )
 
 if arquivo is not None:
-    extensao = Path(arquivo.name).suffix  # ex: ".pdf", ".docx"
-
     with st.spinner("Convertendo arquivo para Markdown..."):
-        tmp_path = None
         markdown_text = None
         try:
-            with tempfile.NamedTemporaryFile(
-                delete=False, suffix=extensao
-            ) as tmp:
-                tmp.write(arquivo.read())
-                tmp_path = tmp.name
-
-            md = MarkItDown()
-            resultado = md.convert(tmp_path)
-            markdown_text = resultado.text_content
-
+            markdown_text = converter_para_markdown(arquivo.read(), arquivo.name)
         except Exception as e:
             st.error(f"Erro ao converter o arquivo: {e}")
-            markdown_text = None
-
-        finally:
-            if tmp_path and os.path.exists(tmp_path):
-                os.remove(tmp_path)
 
     if markdown_text:
         st.success("Arquivo convertido com sucesso!")
