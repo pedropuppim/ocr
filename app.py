@@ -3,6 +3,8 @@ import tempfile
 import os
 from pathlib import Path
 from markitdown import MarkItDown
+from PIL import Image
+import pytesseract
 
 FORMATOS_SUPORTADOS = [
     "pdf", "docx", "doc", "xlsx", "xls", "pptx", "ppt",
@@ -11,6 +13,8 @@ FORMATOS_SUPORTADOS = [
     "mp3", "wav", "m4a", "ogg",
     "txt", "md", "rst",
 ]
+
+FORMATOS_IMAGEM = {"png", "jpg", "jpeg", "gif", "bmp", "webp"}
 
 st.set_page_config(
     page_title="Athenas OCR",
@@ -33,16 +37,22 @@ if arquivo is not None:
         tmp_path = None
         markdown_text = None
         try:
-            # MarkItDown precisa de um arquivo em disco com a extensão correta
             with tempfile.NamedTemporaryFile(
                 delete=False, suffix=extensao
             ) as tmp:
                 tmp.write(arquivo.read())
                 tmp_path = tmp.name
 
-            md = MarkItDown()
-            resultado = md.convert(tmp_path)
-            markdown_text = resultado.text_content
+            ext = extensao.lstrip(".").lower()
+            if ext in FORMATOS_IMAGEM:
+                texto = pytesseract.image_to_string(
+                    Image.open(tmp_path), lang="por+eng"
+                )
+                markdown_text = texto.strip() or None
+            else:
+                md = MarkItDown()
+                resultado = md.convert(tmp_path)
+                markdown_text = resultado.text_content
 
         except Exception as e:
             st.error(f"Erro ao converter o arquivo: {e}")
