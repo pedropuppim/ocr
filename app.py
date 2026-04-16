@@ -23,6 +23,16 @@ st.caption(
     "Formatos suportados: " + ", ".join(f".{f}" for f in FORMATOS_SUPORTADOS)
 )
 
+st.markdown("---")
+st.markdown(
+    """
+    **Como usar:**
+    1. Selecione um arquivo clicando no botão abaixo ou arrastando para a área de upload
+    2. Aguarde a conversão
+    3. Veja o resultado renderizado e baixe o arquivo `.md`
+    """
+)
+
 arquivo = st.file_uploader(
     "Selecione um arquivo para converter",
     type=FORMATOS_SUPORTADOS,
